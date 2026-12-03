@@ -36,14 +36,14 @@ RUN mkdir -p /opt/fusionreactor/conf
 COPY fusionreactor-conf/ /opt/fusionreactor/conf/
 
 # Download FusionReactor jar (architecture-independent)
-ADD https://download.fusionreactor.io/FR/Latest/fusionreactor.jar /opt/fusionreactor/fusionreactor.jar
+ADD https://download.fusionreactor.io/FR/FusionReactor-2026.2.0/fusionreactor.jar /opt/fusionreactor/fusionreactor.jar
 
 # Download architecture-specific FusionReactor native library
 RUN ARCH=$(uname -m) && \
     if [ "$ARCH" = "x86_64" ]; then \
-        curl -L https://download.fusionreactor.io/FR/Latest/libfrjvmti_x64.so -o /opt/fusionreactor/libfrjvmti.so; \
+        curl -L https://download.fusionreactor.io/FR/FusionReactor-2026.2.0/libfrjvmti_x64.so -o /opt/fusionreactor/libfrjvmti.so; \
     elif [ "$ARCH" = "aarch64" ]; then \
-        curl -L https://download.fusionreactor.io/FR/Latest/libfrjvmti_aarch64.so -o /opt/fusionreactor/libfrjvmti.so; \
+        curl -L https://download.fusionreactor.io/FR/FusionReactor-2026.2.0/libfrjvmti_aarch64.so -o /opt/fusionreactor/libfrjvmti.so; \
     else \
         echo "Unsupported architecture: $ARCH" && exit 1; \
     fi
