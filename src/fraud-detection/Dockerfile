@@ -12,9 +12,9 @@ COPY ./pb/ ./src/main/proto/
 
 # Download architecture-specific FusionReactor native library based on target architecture
 RUN if [ "$TARGETARCH" = "amd64" ]; then \
-        curl -L https://download.fusionreactor.io/FR/Latest/libfrjvmti_x64.so -o /usr/src/app/libfrjvmti.so; \
+        curl -L https://download.fusionreactor.io/FR/FusionReactor-2026.2.0/libfrjvmti_x64.so -o /usr/src/app/libfrjvmti.so; \
     elif [ "$TARGETARCH" = "arm64" ]; then \
-        curl -L https://download.fusionreactor.io/FR/Latest/libfrjvmti_aarch64.so -o /usr/src/app/libfrjvmti.so; \
+        curl -L https://download.fusionreactor.io/FR/FusionReactor-2026.2.0/libfrjvmti_aarch64.so -o /usr/src/app/libfrjvmti.so; \
     else \
         echo "Unsupported architecture: $TARGETARCH" && exit 1; \
     fi
@@ -28,8 +28,7 @@ FROM gcr.io/distroless/java17-debian12:nonroot
 WORKDIR /usr/src/app/
 
 # Download FusionReactor jar (architecture-independent)
-# 2026.2.0
-ADD --chmod=644 https://download.fusionreactor.io/FR/Latest/fusionreactor.jar /usr/src/app/fusionreactor.jar
+ADD --chmod=644 https://download.fusionreactor.io/FR/FusionReactor-2026.2.0/fusionreactor.jar /usr/src/app/fusionreactor.jar
 
 # Copy FusionReactor native library from builder stage
 COPY --from=builder /usr/src/app/libfrjvmti.so /usr/src/app/libfrjvmti.so
